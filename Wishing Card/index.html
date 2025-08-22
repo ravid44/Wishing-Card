@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Mother's Day Wish Card</title>
+      <link rel="stylesheet" href="./css/index.css">
+
+      <style>
+            .hidden {
+                  display: none;
+            }
+      </style>
+</head>
+
+<body>
+      <!-- Page 3: Result -->
+      <main class="momBg hidden" id="resultSection">
+            <section class="myContainer" id="container">
+                  <div class="headerText">
+                        <h1 id="myText" style="text-align: center; font-size: 3rem; color: rgb(233, 129, 147);"></h1>
+                  </div>
+
+                  <div class="cover-img" style="position: relative; text-align: center;">
+                        <img id="cardBg" src="./images/mother card.jpg" alt="Card Background"
+                              style="width: 80%; border-radius: 10px;">
+                        <img id="resultImg" src="./images/mom image.jpg" alt="Uploaded Image">
+                  </div>
+
+                  <h2 id="userText" style=" text-align: center; color: #ED47C0; font-weight: bold;font-size: 2rem;">
+                  </h2>
+
+
+                  <section id="btnDown" style="text-align: center; margin-top: 2rem;">
+                        <button id="downloadBtn"
+                              style="border: none; background-color: blue; color: white; padding: 20px; width: 20vw; border-radius: 2rem; cursor: pointer;">
+                              Download & Share
+                        </button>
+                  </section>
+            </section>
+      </main>
+
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+      <script>
+            let body = document.querySelector("body");
+            const resultSection = document.getElementById("resultSection");
+
+            const resultImg = document.getElementById("resultImg");
+            const userText = document.getElementById("userText");
+
+            const downloadBtn = document.getElementById("downloadBtn");
+            const myHeaderText = document.getElementById("myText");
+
+            /* Page 1 */
+
+            let main = document.createElement("main");
+            main.classList.add("momBg");
+            main.setAttribute("id", "homeSection");
+            body.appendChild(main);
+
+            let section = document.createElement("section");
+            section.classList.add("momWishing");
+            main.appendChild(section);
+
+            let div = document.createElement("div");
+            div.classList.add("head-text");
+            section.appendChild(div);
+
+            let h1 = document.createElement("h1");
+            h1.textContent = "Happy Mother's Day";
+            div.appendChild(h1);
+
+            let wishCard = document.createElement("div");
+            wishCard.classList.add("wish-card");
+            wishCard.setAttribute("id", "myWishCard");
+            section.appendChild(wishCard);
+
+            let h3 = document.createElement("h3");
+            h3.textContent = "Create Your Wish Card";
+            wishCard.appendChild(h3);
+
+            let image = document.createElement("img");
+            image.src = "./images/momWishing.jpg";
+            section.appendChild(image);
+
+            const homeSection = main;
+
+            /* Page 2 */
+
+            let main2 = document.createElement("main");
+            main2.classList.add("momBg", "hidden");
+            main2.setAttribute("id", "inputSection");
+            body.appendChild(main2);
+
+            let mySection2 = document.createElement("section");
+            mySection2.classList.add("myContainer");
+            main2.appendChild(mySection2);
+
+            let myDiv2 = document.createElement("div");
+            myDiv2.classList.add("myInput");
+            mySection2.appendChild(myDiv2);
+
+
+
+            let form = document.createElement("form");
+            form.classList.add("myForm");
+            form.addEventListener("submit", (e) => e.preventDefault());
+            console.log(form);
+            myDiv2.appendChild(form);
+
+            let label = document.createElement("label");
+            label.setAttribute("for", "myNameInput");
+            label.textContent = "Please input your name";
+            form.appendChild(label);
+
+            let myDivForm2 = document.createElement("div");
+            myDivForm2.classList.add("user-input");
+            form.appendChild(myDivForm2);
+
+            let input = document.createElement("input");
+            input.type = "text";
+            input.setAttribute("id", "myNameInput");
+            input.placeholder = "Your Name";
+            myDivForm2.appendChild(input);
+
+            /* form2 */
+            let form2 = document.createElement("form");
+            form2.classList.add("form2");
+            form2.addEventListener("submit", (e) => e.preventDefault());
+            myDiv2.appendChild(form2);
+
+            let lebel2 = document.createElement("label");
+            lebel2.setAttribute("for", "myWishInput");
+            lebel2.textContent = "Words to say to mum";
+            form2.appendChild(lebel2);
+
+            let myBr = document.createElement("Br");
+            lebel2.appendChild(myBr);
+
+            let input2 = document.createElement("input");
+            input2.type = "text";
+            input2.setAttribute("id", "myWishInput");
+            input2.placeholder = "Enter your wishes to your mom";
+            lebel2.appendChild(input2);
+
+            let divUploadEle = document.createElement("div");
+            divUploadEle.classList.add("upload-element");
+            myDiv2.appendChild(divUploadEle);
+
+            let divUploadEle2 = document.createElement("div");
+            divUploadEle2.classList.add("upload-text");
+            divUploadEle.appendChild(divUploadEle2);
+
+            let h3UploadEle = document.createElement("h3");
+            h3UploadEle.textContent = "Upload your image";
+            divUploadEle2.appendChild(h3UploadEle);
+
+            let divUploadBtn = document.createElement("div");
+            divUploadBtn.classList.add("myUploadBtn");
+            divUploadEle.appendChild(divUploadBtn);
+
+            let btnUpload = document.createElement("button");
+            btnUpload.type = "button";
+            btnUpload.setAttribute("id", "uploadTrigger");
+            btnUpload.textContent = "UPLOAD";
+            divUploadBtn.appendChild(btnUpload);
+
+            let inputUploadEle = document.createElement("input");
+            inputUploadEle.type = "file";
+            inputUploadEle.accept = "image/*";
+            inputUploadEle.style.display = "none";
+            inputUploadEle.setAttribute("id", "btnUpload");
+            divUploadEle.appendChild(inputUploadEle);
+
+            let divProfile = document.createElement("div");
+            divProfile.classList.add("myProfile");
+            myDiv2.appendChild(divProfile);
+
+            let imgProfile = document.createElement("img");
+            imgProfile.setAttribute("id", "myInputImg");
+            imgProfile.src = "./images/mom image.jpg";
+            divProfile.appendChild(imgProfile);
+
+            let divSubBtn = document.createElement("div");
+            divSubBtn.classList.add("submit-btn");
+            myDiv2.appendChild(divSubBtn);
+
+            let btnSubmit = document.createElement("button");
+            btnSubmit.type = "button";
+            btnSubmit.setAttribute("id", "submitBtn");
+            btnSubmit.textContent = "Submit";
+            divSubBtn.appendChild(btnSubmit);
+
+            const inputSection = main2;
+
+            const uploadTrigger = document.getElementById("uploadTrigger");
+            const fileImg = document.getElementById("btnUpload");
+            const importImg = document.getElementById("myInputImg");
+            const submitBtn = document.getElementById("submitBtn");
+
+            const wishMsg = [
+                  "Happy Mother’s Day to the best mom in the world! 💖",
+                  "Thank you for your endless love and care. Happy Mother’s Day! 🌸",
+                  "Wishing you a day filled with love, joy, and relaxation. 💐",
+                  "To the woman who gave me everything — Happy Mother’s Day! ❤️",
+                  "You are my inspiration and my forever hero. Happy Mother’s Day! 🌷",
+                  "May your day be as beautiful and special as you are. 🌼",
+                  "Happy Mother’s Day! Thank you for being my guiding light. ✨",
+                  "Sending love and hugs to the most amazing mom. 🤗",
+                  "You make the world brighter with your love. Happy Mother’s Day! 🌺",
+                  "Today we celebrate YOU — the heart of our family. 💞"
+            ];
+
+            function getRandomWish() {
+                  const myWishRan = Math.floor(Math.random() * wishMsg.length);
+                  return wishMsg[myWishRan];
+            }
+
+            let userName = "...";
+            let userImg = "./images/mom image.jpg";
+
+            // Navigate to Input Section
+            wishCard.addEventListener("click", () => {
+                  homeSection.classList.add("hidden");
+                  inputSection.classList.remove("hidden");
+            });
+
+            // Upload Image
+            uploadTrigger.addEventListener("click", () => fileImg.click());
+
+            fileImg.addEventListener("change", () => {
+                  const file = fileImg.files[0];
+                  if (file) {
+                        const reader = new FileReader();
+                        reader.readAsDataURL(file);
+                        reader.onload = () => {
+                              importImg.src = reader.result;
+                              userImg = reader.result;
+                        }
+                  }
+            });
+
+            // Submit Input
+            submitBtn.addEventListener("click", () => {
+                  const nameInput = document.getElementById("myNameInput").value;
+                  nameInput ? userName = nameInput : userName = "...";
+
+                  const myUserInputWish = document.getElementById("myWishInput").value;
+
+                  inputSection.classList.add("hidden");
+                  resultSection.classList.remove("hidden");
+
+                  myUserInputWish ? userText.textContent = myUserInputWish : userText.textContent = getRandomWish();
+
+                  myHeaderText.textContent = `Hello ${userName}`;
+                  resultImg.src = userImg;
+            });
+
+            // Download Card
+            downloadBtn.addEventListener("click", () => {
+                  const card = document.getElementById("container");
+                  const btnDown = document.getElementById("btnDown");
+                  btnDown.style.display = "none";
+
+                  html2canvas(card).then(canvas => {
+                        btnDown.style.display = "block";
+
+                        canvas.toBlob(function (blob) {
+                              const file = new File([blob], "mothers-day-card.png", { type: "image/png" });
+
+                              // Download automatically
+                              const link = document.createElement("a");
+                              link.href = URL.createObjectURL(file);
+                              link.download = "mothers-day-card.png";
+                              link.click();
+
+                              // Share if supported
+                              if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                                    navigator.share({
+                                          files: [file],
+                                          title: "Happy Mother’s Day 💖",
+                                          text: "Here’s a special card!"
+                                    }).catch(err => console.log("Share canceled:", err));
+                              }
+                        });
+                  });
+            });
+      </script>
+
+</body>
+
+</html>
